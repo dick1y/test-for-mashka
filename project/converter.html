@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <title>PDF to JSON Converter</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background: #222; color: #fff; }
+        textarea { width: 100%; height: 300px; background: #333; color: #fff; border: 1px solid #555; padding: 10px; }
+        button { padding: 10px 20px; margin-top: 10px; cursor: pointer; background: #00adb5; border: none; color: white; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h2>Вставьте текст из PDF сюда:</h2>
+    <textarea id="rawText" placeholder="Вставьте текст с вопросами..."></textarea>
+    <br>
+    <button onclick="convertText()">Конвертировать в JSON</button>
+
+    <h2>Результат (скопируйте и вставьте в questions.json):</h2>
+    <textarea id="jsonResult" readonly></textarea>
+
+    <script>
+    function convertText() {
+    let text = document.getElementById('rawText').value;
+    const letterToIdx = { 'ა': 0, 'ბ': 1, 'გ': 2, 'დ': 3 };
+    
+    // === ШАГ 1: ОЧИСТКА КОЛОНТИТУЛОВ И СТРАНИЦ ===
+    const пробел = "\\s*";
+    const headerRegex = new RegExp("ტესტები" + пробел + "საქართველოს" + пробел + "მოქალაქეობის" + пробел + "მოპოვებისათვის" + пробел + "სამართლის" + пробел + "ძირითად" + пробел + "საფუძვლებში", "gi");
+    text = text.replace(headerRegex, '');
+
+    // Удаляем номера страниц (отдельно стоящие цифры на строке)
+    text = text.replace(/^\s*\d{1,3}\s*$/gm, '');
+
+    // === ШАГ 2: ПАРСИНГ ВОПРОСОВ ===
+    // Разделяем текст по номерам вопросов (цифра + точка)
+    const questionBlocks = text.split(/(?=\n\s*\d+\.\s)/);
+    const result = [];
+
+    questionBlocks.forEach(block => {
+        const lines = block.split('\n').map(line => line.trim()).filter(line => line.length > 0);
+        
+        let questionText = "";
+        let options = [];
+        let correctLetter = "";
+
+        lines.forEach(line => {
+            // 1. Начало вопроса (например: "114. ...")
+            if (/^\d+\.\s+/.test(line)) {
+                questionText = line.replace(/^\d+\.\s+/, '');
+            } 
+            // 2. Варианты ответов (поддерживает и скобку "ა)", и точку "ა.", и пробел "ა ")
+            else if (/^[ა-დ][\). ]/.test(line)) {
+                let optionText = line.replace(/^\s*[ა-დ][\). ]\s*/, '');
+                options.push(optionText);
+            } 
+            // 3. Поиск правильного ответа (Безопасный универсальный блок)
+            // Проверяем, содержит ли строка фразу "სწორი პასუხი"
+            else if (/სწორი\s+პასუხი/i.test(line)) {
+                // Ищем конструкцию "სწორი პასუხი" или "სწორი პასუხია", 
+                // после которой через двоеточие или пробелы идет буква ответа.
+                // При этом ([ა-დ]) захватит только саму букву ответа, даже если дальше идет мусор.
+                const answerRegex = /(?:სწორი\s+პასუხი\s*ა?\s*:?\s*)([ა-დ])/i;
+                const match = line.match(answerRegex);
+                if (match) {
+                    correctLetter = match[1];
+                }
+            }
+            // 4. Склеивание многострочных формулировок вопросов
+            else if (questionText !== "" && options.length === 0) {
+                questionText += " " + line;
+            }
+        });
+
+        // Если блок содержит все необходимые поля, сохраняем его
+        if (questionText && options.length > 0 && correctLetter !== "") {
+            result.push({
+                question: questionText,
+                options: options,
+                correct: letterToIdx[correctLetter]
+            });
+        }
+    });
+
+    // Выводим результат в нижнее поле
+    document.getElementById('jsonResult').value = JSON.stringify(result, null, 2);
+}
+    </script>
+</body>
+</html>
