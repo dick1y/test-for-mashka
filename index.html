@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ტესტები / Тесты</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="quiz-container" id="quiz">
+        <!-- Стартовый экран выбора темы -->
+        <div id="start-screen">
+            <h2 style="text-align: center; margin-bottom: 25px;">
+                აირჩიეთ ტესტის თემა <br>
+                <span style="font-size: 14px; color: #aaa;">(Выберите тему теста)</span>
+            </h2>
+            
+            <!-- Блок выбора порядка вопросов переехал сюда -->
+            <div class="settings-container">
+                <label for="orderSelect">Порядок вопросов:</label>
+                <select id="orderSelect">
+                    <option value="direct">Строго по порядку (как в файле)</option>
+                    <option value="random">Случайный порядок (перемешать)</option>
+                </select>
+            </div>
+            
+            <button class="menu-btn" onclick="startQuiz('law.json')">
+                ⚖️ სამართლის საფუძვლები <br><span>(Основы права)</span>
+            </button>
+            
+            <button class="menu-btn" onclick="startQuiz('history.json')">
+                📜 საქართველოს ისტორია <br><span>(История Грузии)</span>
+            </button>
+        </div>
+
+        <!-- Экран самого теста (изначально скрыт) -->
+        <div id="quiz-box" style="display: none;">
+            <div class="progress" id="progress"></div>
+            <h2 id="question-text" style="margin-top: 10px;"></h2>
+            <div class="options-container" id="options-container"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

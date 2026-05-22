@@ -1,0 +1,199 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #1e1e24;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.quiz-container {
+    background-color: #2a2a32;
+    border-radius: 12px;
+    padding: 30px;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+
+h2 {
+    margin-bottom: 20px;
+    font-size: 20px;
+    line-height: 1.4;
+}
+
+.option-btn {
+    display: block;
+    width: 100%;
+    background-color: #3a3a44;
+    color: #fff;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 12px;
+    text-align: left;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.option-btn:hover {
+    background-color: #4a4a55;
+    border-color: #00adb5;
+}
+
+/* Стили для проверки ответов */
+.option-btn.correct {
+    background-color: #2e7d32 !important;
+    border-color: #4caf50;
+}
+
+.option-btn.wrong {
+    background-color: #c62828 !important;
+    border-color: #ef5350;
+}
+
+.next-btn {
+    display: block;
+    margin: 20px auto 0 auto;
+    background-color: #00adb5;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.next-btn:hover {
+    background-color: #00c2cb;
+}
+
+.result-score {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+.menu-btn {
+    display: block;
+    width: 100%;
+    background-color: #3a3a44;
+    color: #fff;
+    border: 2px solid #00adb5;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.menu-btn:hover {
+    background-color: #00adb5;
+    color: #1e1e24;
+    box-shadow: 0 0 15px rgba(0, 173, 181, 0.4);
+    transform: translateY(-2px);
+}
+
+.menu-btn span {
+    font-size: 13px;
+    font-weight: normal;
+    opacity: 0.7;
+}
+
+/* Контейнер для настройки порядка */
+.settings-container {
+    margin: 20px auto;
+    text-align: center;
+    font-family: inherit;
+}
+
+/* Текст подписи */
+.settings-container label {
+    color: #e0e0e0;
+    font-size: 15px;
+    margin-right: 12px;
+    font-weight: 500;
+}
+
+/* Стилизация самого выпадающего списка */
+.settings-container select {
+    padding: 10px 35px 10px 15px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #ffffff;
+    background-color: #1a1a1a; /* Глубокий темный фон */
+    border: 1px solid #333333; /* Аккуратная тонкая рамка */
+    border-radius: 8px; /* Скругление в тон кнопкам */
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    /* Кастомная стрелочка вместо стандартной браузерной */
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path fill='%23ffffff' d='M0 0l5 5 5-5z'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+}
+
+/* Эффект при наведении */
+.settings-container select:hover {
+    border-color: #555555;
+}
+
+/* Эффект при фокусе (когда список открыт) */
+.settings-container select:focus {
+    border-color: #00ffff; /* Мягкое неоновое свечение (бирюзовый/голубой) */
+    box-shadow: 0 0 8px rgba(0, 255, 255, 0.2);
+}
+
+/* Стилизация выпадающих пунктов (для поддержки в некоторых браузерах) */
+.settings-container select option {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    padding: 10px;
+}
+.exit-btn {
+    display: block;
+    margin: 20px auto 0 auto;
+    padding: 10px 20px;
+    background: transparent;
+    border: 1px solid #555;
+    color: #aaa;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.exit-btn:hover {
+    border-color: #00adb5;
+    color: #fff;
+    background: rgba(0, 173, 181, 0.1);
+}
+
+/* Кнопка продолжения в главном меню */
+.resume-btn {
+    border: 2px dashed #00adb5 !important;
+    background: rgba(0, 173, 181, 0.05) !important;
+    margin-bottom: 25px !important;
+}
+
+.resume-btn:hover {
+    background: rgba(0, 173, 181, 0.15) !important;
+    border-style: solid !important;
+}
